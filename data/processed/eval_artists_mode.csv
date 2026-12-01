@@ -1,0 +1,4 @@
+method,vibe_hit,vibe_prob,win_vs_popular
+most popular,0.2,0.2,
+ours,0.246,0.235,0.685
+random,0.2,0.199,

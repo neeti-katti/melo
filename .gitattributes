@@ -1,0 +1,16 @@
+# text files: normalise line endings
+* text=auto
+
+# binary files: never touch their bytes (line-ending conversion would corrupt them)
+*.pdf         binary
+*.parquet     binary
+*.npy         binary
+*.npz         binary
+*.joblib      binary
+*.safetensors binary
+*.png         binary
+*.jpg         binary
+*.jpeg        binary
+*.webp        binary
+*.woff2       binary
+*.zip         binary

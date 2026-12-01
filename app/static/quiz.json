@@ -1,0 +1,99 @@
+{
+  "beta": 0.45,
+  "genre_bonus": 0.08,
+  "questions": [
+    {
+      "id": "mood",
+      "title": "what's the mood?",
+      "weight": 1.0,
+      "options": [
+        { "id": "happy", "label": "happy", "icon": "sun",
+          "targets": { "valence": 0.8, "energy": 0.65, "danceability": 0.65 } },
+        { "id": "sad", "label": "sad", "icon": "cloud-rain",
+          "targets": { "valence": 0.2, "energy": 0.3, "acousticness": 0.6 },
+          "genres": ["sad", "singer-songwriter"] },
+        { "id": "party", "label": "party", "icon": "disco",
+          "targets": { "valence": 0.75, "energy": 0.85, "danceability": 0.85 },
+          "genres": ["party", "dance", "disco"] },
+        { "id": "study", "label": "study", "icon": "book",
+          "targets": { "energy": 0.25, "instrumentalness": 0.5, "speechiness": 0.05 },
+          "genres": ["study", "chill", "ambient", "piano"] }
+      ]
+    },
+    {
+      "id": "upbeat",
+      "title": "how upbeat?",
+      "weight": 1.0,
+      "options": [
+        { "id": "sparkle", "label": "full sparkle", "sub": "very upbeat", "icon": "spark",
+          "targets": { "energy": 0.9, "valence": 0.8, "tempo": 0.7 },
+          "genres": ["pop", "dance", "edm"] },
+        { "id": "smooth", "label": "slow & smooth", "sub": "slow R&B", "icon": "vinyl",
+          "targets": { "energy": 0.4, "danceability": 0.65, "tempo": 0.35 },
+          "genres": ["r-n-b", "soul"] },
+        { "id": "dreamy", "label": "dreamy indie", "sub": "indie R&B", "icon": "cloud",
+          "targets": { "energy": 0.45, "acousticness": 0.4, "tempo": 0.45 },
+          "genres": ["indie", "indie-pop", "r-n-b"] },
+        { "id": "sleepy", "label": "barely awake", "sub": "lo-fi, ambient", "icon": "moon",
+          "targets": { "energy": 0.15, "instrumentalness": 0.6, "tempo": 0.3 },
+          "genres": ["chill", "ambient", "sleep"] }
+      ]
+    },
+    {
+      "id": "place",
+      "title": "where are you?",
+      "weight": 1.0,
+      "options": [
+        { "id": "drive", "label": "night drive", "icon": "car",
+          "targets": { "energy": 0.55, "valence": 0.4, "tempo": 0.5 } },
+        { "id": "gym", "label": "gym", "icon": "dumbbell",
+          "targets": { "energy": 0.92, "tempo": 0.75, "loudness": 0.8 },
+          "genres": ["edm", "hardstyle", "hip-hop"] },
+        { "id": "rainy", "label": "rainy window", "icon": "window",
+          "targets": { "acousticness": 0.7, "energy": 0.25, "valence": 0.3 },
+          "genres": ["acoustic", "sad", "piano"] },
+        { "id": "friends", "label": "with friends", "icon": "friends",
+          "targets": { "danceability": 0.8, "valence": 0.75, "energy": 0.7 },
+          "genres": ["party", "pop", "dance"] }
+      ]
+    },
+    {
+      "id": "sound",
+      "title": "pick a sound",
+      "weight": 1.0,
+      "options": [
+        { "id": "strings", "label": "strings & piano", "icon": "piano",
+          "targets": { "acousticness": 0.85, "instrumentalness": 0.3 },
+          "genres": ["classical", "piano", "acoustic"] },
+        { "id": "synths", "label": "synths & beats", "icon": "synth",
+          "targets": { "acousticness": 0.1, "danceability": 0.7 },
+          "genres": ["electronic", "edm", "synth-pop"] },
+        { "id": "guitars", "label": "guitars & drums", "icon": "guitar",
+          "targets": { "acousticness": 0.3, "energy": 0.7 },
+          "genres": ["rock", "alt-rock", "indie"] },
+        { "id": "bass", "label": "bass & 808s", "icon": "speaker",
+          "targets": { "speechiness": 0.2, "energy": 0.65 },
+          "genres": ["hip-hop", "r-n-b"] }
+      ]
+    },
+    {
+      "id": "voice",
+      "title": "who's singing?",
+      "weight": 1.0,
+      "options": [
+        { "id": "singalong", "label": "sing-along", "icon": "mic",
+          "targets": { "speechiness": 0.05, "instrumentalness": 0.0 },
+          "genres": ["pop", "rock"] },
+        { "id": "rap", "label": "rap flow", "icon": "bubble",
+          "targets": { "speechiness": 0.3 },
+          "genres": ["hip-hop"] },
+        { "id": "instrumental", "label": "just instruments", "icon": "note",
+          "targets": { "instrumentalness": 0.85 },
+          "genres": ["ambient", "classical", "piano"] },
+        { "id": "whispery", "label": "soft & whispery", "icon": "feather",
+          "targets": { "acousticness": 0.55, "energy": 0.25, "instrumentalness": 0.05 },
+          "genres": ["acoustic", "indie", "singer-songwriter"] }
+      ]
+    }
+  ]
+}

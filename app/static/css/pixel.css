@@ -1,0 +1,176 @@
+/* Melo - cozy pixel handheld design system.
+   Palette, fonts, pixel-box, buttons, HUD, sidebar, hearts, caption strip. */
+/* fonts are served locally (css/fonts.css) so the app works with no internet */
+
+:root {
+  --bg:#EFEBB8; --panel:#FBF8D8; --ink:#2E2A3B;
+  --pink:#E8749B; --pink-d:#C85A80;
+  --purple:#9C86C8; --purple-d:#7C64A8;
+  --sage:#7FB08A; --brown:#7A4B2C; --sky:#8EC5D6;
+  --gold:#E8C55A;
+  --title:'Press Start 2P', monospace;
+  --body:'VT323', monospace;
+  --tiny:'Silkscreen', monospace;
+}
+
+* { image-rendering: pixelated; box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 22px;
+  line-height: 1.15;
+  /* faint pixel dot texture */
+  background-image: radial-gradient(var(--ink) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-blend-mode: soft-light;
+}
+
+h1,h2,h3 { font-family: var(--title); font-weight: normal; line-height: 1.4; margin:0; }
+h1 { font-size: 18px; } h2 { font-size: 14px; } h3 { font-size: 11px; }
+.tiny { font-family: var(--tiny); font-size: 10px; letter-spacing: .5px; }
+a { color: var(--ink); text-decoration: none; }
+
+/* ---- pixel building blocks ---------------------------------------------- */
+.pixel-box {
+  background: var(--panel);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  border-radius: 0;
+}
+.pixel-btn {
+  background: var(--panel);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  border-radius: 0;
+  font-family: var(--body);
+  font-size: 20px;
+  color: var(--ink);
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: transform .06s steps(2), box-shadow .06s steps(2);
+}
+.pixel-btn:hover  { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+.pixel-btn:active { transform: translate(2px,2px);   box-shadow: 2px 2px 0 var(--ink); }
+.pixel-btn:disabled { opacity:.45; cursor:not-allowed; transform:none; box-shadow:4px 4px 0 var(--ink); }
+.pixel-btn.primary { background: var(--pink); color:#fff; }
+.pixel-btn.primary:disabled { background:#d9b7c2; }
+
+.dotted-rule { border:0; border-top: 3px dotted var(--ink); margin: 6px 0; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.cursor::after { content:'_'; animation: blink 1s steps(1) infinite; }
+@keyframes hop { 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
+/* ---- app shell ---------------------------------------------------------- */
+#app { width: 100%; min-height: 100vh; margin: 0; padding: 14px 20px; box-sizing: border-box; display:flex; flex-direction:column; }
+
+/* HUD */
+#hud {
+  display:flex; align-items:center; justify-content:space-between;
+  font-family: var(--tiny); font-size: 12px; padding: 4px 6px;
+}
+#hud .title { font-family: var(--title); font-size: 16px; color: var(--pink-d); letter-spacing:1px; }
+#hud .title .hb { color: var(--pink); }
+#hud .clock { display:flex; align-items:center; gap:8px; }
+.battery {
+  width: 34px; height: 16px; border:2px solid var(--ink); position:relative;
+  display:inline-flex; gap:2px; padding:2px; background:var(--panel);
+}
+.battery::after { content:''; position:absolute; right:-5px; top:3px; width:3px; height:8px; background:var(--ink); }
+.battery i { flex:1; background: var(--sage); }
+.battery i.off { background: transparent; }
+.spk { cursor:pointer; user-select:none; }
+
+/* status row: a parade of little pixel cats strolling left -> right */
+#status { padding: 6px 4px; margin-bottom: 8px; min-height: 42px; display:flex; align-items:center; }
+.cat-parade { overflow:hidden; width:100%; }
+.cat-track { display:flex; align-items:flex-end; gap:26px; width:max-content;
+  padding-left:26px; animation: parade 30s linear infinite; }
+@keyframes parade { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.pslot { flex:none; line-height:0; }
+.pcat { display:block; fill: var(--ink); }
+.meters { display:flex; gap:18px; flex-wrap:wrap; }
+.meter { display:flex; align-items:center; gap:8px; }
+.meter .lab { font-family: var(--tiny); font-size: 11px; width:42px; }
+.hearts { letter-spacing: 2px; font-size: 20px; }
+.hearts .f { color: var(--pink); }
+.hearts .e { color: var(--ink); opacity:.35; }
+.level { display:flex; gap:16px; font-family: var(--tiny); font-size: 12px; align-items:center; }
+.xpbar { width:120px; height:14px; border:2px solid var(--ink); background:var(--panel); padding:2px; }
+.xpbar > i { display:block; height:100%; background: var(--gold); }
+
+/* main row: sidebar + stage (sidebar stretches to the stage's full height) */
+#shell { display:flex; gap:14px; align-items:stretch; flex:1; min-height:0; }
+#sidebar {
+  width: 128px; flex:none; background: var(--purple); color:#fff;
+  border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink);
+  padding:12px 10px; display:flex; flex-direction:column; gap:12px;
+}
+.navbtn {
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  background: var(--panel); color: var(--ink);
+  border:3px solid var(--ink); box-shadow:3px 3px 0 var(--ink);
+  padding:10px 4px; cursor:pointer; font-size:18px;
+  transition: transform .06s steps(2), box-shadow .06s steps(2);
+}
+.navbtn .ic { width:28px; height:28px; display:block; }
+.navbtn:hover .ic { animation: hop .3s steps(2) 2; }
+.navbtn.active { background: var(--pink); color:#fff; box-shadow:0 0 0 var(--ink); transform:translate(3px,3px); }
+.mascot-wrap { margin-top:auto; display:flex; justify-content:center; }
+.mascot { width:auto; height:104px; }
+@keyframes eyeblink { 0%,92%,100%{transform:scaleY(1);} 95%{transform:scaleY(.1);} }
+.mascot .eye { transform-origin:center; animation: eyeblink 4s steps(1) infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0);} 30%{transform:translateY(-6px);} }
+.mascot.bounce { animation: bounce .4s steps(3) 1; }
+
+/* stage */
+#stage { flex:1; min-width:0; display:flex; flex-direction:column; gap:10px; }
+#view {
+  background: var(--panel); border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink);
+  padding:18px; min-height: 420px; flex:1;
+}
+#caption {
+  background: var(--panel); border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink);
+  padding:8px 14px; font-size:20px;
+}
+#caption .hb { color: var(--pink); }
+
+.page-title { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:4px; }
+.page-title .tag { font-family: var(--tiny); font-size:11px; opacity:.7; }
+.page-sub { font-size:19px; opacity:.75; margin:2px 0 14px; }
+
+/* pixel icon tile (emoji inside a pixel frame) */
+.itile {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:44px; height:44px; font-size:26px; line-height:1;
+  background: var(--bg); border:3px solid var(--ink); flex:none;
+}
+
+/* ---- pixel modal -------------------------------------------------------- */
+.modal-ov { position:fixed; inset:0; background:rgba(46,42,59,.55); z-index:100;
+  display:flex; align-items:center; justify-content:center; padding:20px; }
+.modal { background:var(--panel); padding:18px; width:min(420px,92vw); max-height:84vh; overflow:auto; }
+.modal-t { margin-bottom:10px; }
+.modal-msg { font-size:19px; margin-bottom:12px; }
+.modal-in { width:100%; margin-bottom:12px; }
+.modal-list { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; max-height:46vh; overflow:auto; }
+.modal-choice { text-align:left; font-size:19px; }
+.modal-btns { display:flex; justify-content:flex-end; gap:10px; }
+
+/* ---- mobile: sidebar becomes a bottom bar ------------------------------- */
+@media (max-width: 720px) {
+  body { font-size: 20px; }
+  #shell { flex-direction: column; }
+  #sidebar {
+    width:100%; flex-direction:row; justify-content:space-around;
+    position: sticky; bottom:0; z-index:20; order:2;
+  }
+  .navbtn { flex:1; }
+  .mascot-wrap { display:none; }
+  #stage { order:1; width:100%; }
+  #status { gap:6px; }
+  .xpbar { width:88px; }
+}

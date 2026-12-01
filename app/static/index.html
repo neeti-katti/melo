@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>melo</title>
+  <link rel="stylesheet" href="css/fonts.css?v=__V__">
+  <link rel="stylesheet" href="css/pixel.css?v=__V__">
+  <link rel="stylesheet" href="css/pages.css?v=__V__">
+  <link rel="stylesheet" href="css/splash.css?v=__V__">
+</head>
+<body>
+  <div id="splash"></div>
+  <div id="app">
+    <!-- HUD -->
+    <div id="hud">
+      <span class="hud-left">
+        <button class="hud-home" id="hudHome" title="back to the opening page">&#8962; start</button>
+        <span class="date" id="hudDate">--/--</span>
+      </span>
+      <span class="title"><span class="hb">&#9829;</span> MELO <span class="hb">&#9829;</span></span>
+      <span class="clock">
+        <span class="hud-user" id="hudUser"></span>
+        <span id="hudClock">--:--</span>
+        <span class="battery" id="hudBattery"><i></i><i></i><i class="off"></i></span>
+        <span class="spk" id="spkToggle" title="sound off">&#128263;</span>
+      </span>
+    </div>
+    <hr class="dotted-rule">
+
+    <!-- status: a parade of little pixel cats strolling left to right -->
+    <div id="status" class="pixel-box">
+      <div class="cat-parade" id="catParade"></div>
+    </div>
+
+    <!-- main row -->
+    <div id="shell">
+      <nav id="sidebar"></nav>
+      <div id="stage">
+        <main id="view"></main>
+        <div id="caption">feeling: ready to find your sound <span class="hb">&#9829;</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sfx.js?v=__V__"></script>
+  <script src="js/cats.js?v=__V__"></script>
+  <script src="js/app.js?v=__V__"></script>
+  <script src="js/auth.js?v=__V__"></script>
+  <script src="js/splash.js?v=__V__"></script>
+  <script src="js/mode.js?v=__V__"></script>
+  <script src="js/mix.js?v=__V__"></script>
+  <script src="js/stash.js?v=__V__"></script>
+  <script src="js/orbit.js?v=__V__"></script>
+  <script src="js/people.js?v=__V__"></script>
+  <script>MELO.start();</script>
+</body>
+</html>

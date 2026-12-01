@@ -1,0 +1,22 @@
+# ---- Python / local environment -------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+
+# ---- data that is too big or rebuildable (see README "Build pipeline") ------
+# raw Kaggle downloads
+data/raw/
+archive.zip
+# build-only / superseded artifacts (the app never loads these)
+data/processed/X.npy
+data/processed/tracks_clean.parquet
+data/processed/tracks_clean.csv
+data/processed/tracks_final.csv
+data/processed/models_umap.joblib
+data/processed/build_log.txt
+data/processed/feedback.jsonl
+
+# ---- local-only secrets and machine settings --------------------------------
+expo/*.local.txt
+.claude/settings.local.json
+*.db

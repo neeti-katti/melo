@@ -1,0 +1,61 @@
+phrase,expected,predicted,matched
+crying in my car after the breakup,sad,sad,"heartbreak 54%, sad 46%"
+she left me on read,sad,sad,"heartbreak 66%, sad 18%, bored 16%"
+missing someone who isn't coming back,sad,sad,"heartbreak 72%, lonely 20%"
+grey sunday and i feel empty,sad,sad,"lonely 75%, bored 19%"
+scrolling old photos of us,sad,happy,retro 94%
+my heart hurts tonight,sad,sad,"sad 87%, heartbreak 12%"
+lost my best friend,sad,sad,heartbreak 90%
+can't stop thinking about him,sad,sad,"anxious 49%, late night 34%, angry 17%"
+everything feels heavy lately,sad,sad,"sad 44%, anxious 40%, loud 16%"
+tears on the bus home,sad,sad,sad 90%
+nobody gets me,sad,sad,"lonely 48%, bored 46%"
+the ending of a sad movie,sad,sad,sad 93%
+falling asleep in a hammock,calm,calm,sleep 92%
+"deep breaths, slowing everything down",calm,calm,"meditation 46%, calm 34%, anxious 20%"
+long bath with candles,calm,happy,"shower 57%, meditation 23%, summer 20%"
+spa day energy,calm,calm,"meditation 74%, tired 16%, summer 10%"
+need to doze off on this flight,calm,happy,"drive 40%, dreamy 34%, anxious 25%"
+quiet cabin in the snow,calm,calm,winter 91%
+floating in a still lake,calm,calm,"dreamy 87%, summer 12%"
+winding down before bed,calm,calm,sleep 95%
+lullaby for a grown adult,calm,calm,sleep 84%
+meditating on a mountain top,calm,calm,meditation 88%
+moonlight and stillness,calm,sad,"lonely 58%, meditation 21%, calm 20%"
+a nap on a lazy afternoon,calm,calm,"tired 60%, bored 35%"
+writing my thesis at 2am,chill,chill,"study 72%, late night 26%"
+background music for spreadsheets,chill,chill,instrumental 95%
+lazy afternoon at a coffee shop,chill,chill,cafe 89%
+focus mode for coding,chill,chill,coding 100%
+reading in the library,chill,chill,study 97%
+lo-fi beats for revision,chill,chill,lofi 100%
+walking to class with headphones in,chill,chill,commute 100%
+drawing in my sketchbook,chill,none,
+chilling on the balcony,chill,calm,"calm 71%, winter 15%, lofi 14%"
+late night study grind,chill,sad,late night 94%
+doing homework on a rainy evening,chill,sad,rainy 92%
+working from a cafe,chill,chill,cafe 100%
+pre-game before the club,hype,hype,party 97%
+deadlift PR day,hype,hype,"workout 75%, hopeful 17%"
+running my first 5k,hype,hype,workout 87%
+final boss fight,hype,hype,gaming 92%
+rage after losing a ranked match,hype,hype,angry 91%
+mosh pit,hype,hype,"loud 79%, angry 14%"
+bass so loud the windows shake,hype,hype,"loud 56%, bass 43%"
+birthday party turn up,hype,hype,party 100%
+beast mode,hype,hype,"loud 67%, chaotic 20%, bass 13%"
+need pure adrenaline,hype,hype,"workout 40%, angry 32%, anxious 28%"
+pumped for the big game,hype,hype,"gaming 44%, workout 42%, loud 14%"
+festival main stage drop,hype,hype,"bass 50%, rainy 31%, night drive 19%"
+sunny beach day with friends,happy,happy,summer 99%
+road trip with the windows down,happy,happy,drive 100%
+dancing in the kitchen,happy,happy,"cooking 71%, party 26%"
+first day of summer vacation,happy,happy,summer 100%
+good news finally!,happy,happy,"happy 85%, hopeful 13%"
+best day ever,happy,none,
+singing loudly in the shower,happy,happy,shower 99%
+picnic in the park,happy,happy,"summer 50%, forest 40%, party 10%"
+feeling cute today,happy,happy,happy 96%
+celebrating passing my exams,happy,chill,study 91%
+skipping down the street,happy,chill,"bored 48%, night drive 36%, drive 16%"
+golden hour with my crush,happy,sad,"late night 44%, romantic 33%, bored 23%"
