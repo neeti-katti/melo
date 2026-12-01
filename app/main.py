@@ -56,6 +56,7 @@ from pathlib import Path
 from typing import Literal
 
 import numpy as np
+import pandas as pd
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -84,21 +85,38 @@ app = FastAPI(title="Melo")
 rs = RecSys()
 db = Store()
 print(f"[melo] accounts database: {db.path}")
-_grid = select_grid_artists(rs.df)
-_mood = MoodModel(sorted(rs.df["track_genre"].unique()))
-# every primary artist in the catalog, for search (name, track count, top genre)
-_all_artists = (rs.df.groupby("_primary")
-                  .agg(tracks=("track_id", "size"), pop=("popularity", "mean"),
-                       genre=("track_genre", lambda s: s.mode().iloc[0]))
-                  .reset_index().rename(columns={"_primary": "name"}))
+# the 150-artist picker grid: computed once, then cached (saves startup memory)
+GRID_CACHE = ROOT / "data" / "processed" / "grid.json"
+if GRID_CACHE.exists():
+    _grid = json.loads(GRID_CACHE.read_text(encoding="utf-8"))
+else:
+    _grid = select_grid_artists(rs.df)
+    GRID_CACHE.write_text(json.dumps(_grid, ensure_ascii=False, indent=1), encoding="utf-8")
+_mood = MoodModel(list(rs.genre_cols))
+# every primary artist in the catalog, for search (name, track count, top genre),
+# built from arrays the recommender already holds
+_n_tracks = np.bincount(rs.track_artist, minlength=len(rs.artist_names))
+_all_artists = pd.DataFrame({
+    "name": rs.artist_names,
+    "tracks": _n_tracks,
+    "pop": np.bincount(rs.track_artist, weights=rs.pop, minlength=len(rs.artist_names)) / np.maximum(_n_tracks, 1),
+    "genre": np.asarray(rs.genre_cols, dtype=object)[np.asarray(rs.P.argmax(axis=1)).ravel()],
+})
 _all_artists["_lc"] = _all_artists["name"].str.lower()
 _all_artists["_rank"] = _all_artists["pop"] + _all_artists["tracks"].clip(upper=50)
-# catalog lookups for likes / adding songs from the orbit map
-_row_by_id = dict(zip(rs.df["track_id"].values, rs.df.index.values))
-_row_by_title = {}
-for _i, _k in zip(rs.df.index.values,
-                  rs.df["_primary"].str.lower() + "|" + rs.df["_norm_title"]):
-    _row_by_title.setdefault(_k, _i)
+# catalog lookup for likes / tuning: track_id -> row (compact, shared with the recommender)
+_row_by_id = rs.rows
+
+
+def _find_song(artist: str, track: str) -> int | None:
+    """A catalog song by artist + title (for adding songs from the orbit map)."""
+    primary = artist.split(";")[0].strip()
+    name = rs.resolve_artist(primary)
+    rows = rs._artist_rows(name) if name else rs.rows_featuring(primary)
+    key = _norm_title(track)
+    titles = rs.df["_norm_title"].to_numpy()[rows] if len(rows) else []
+    hit = [int(r) for r, t in zip(rows, titles) if t == key]
+    return hit[0] if hit else None
 _img_map = json.loads(IMG_MAP.read_text(encoding="utf-8")) if IMG_MAP.exists() else {}
 _orbit = json.loads(ORBIT_GRID.read_text(encoding="utf-8"))
 _B, _W, _H = _orbit["bounds"], _orbit["W"], _orbit["H"]
@@ -321,8 +339,7 @@ def add_track(mix_id: str, body: AddTrack, request: Request):
     tracks = mix.get("tracks", [])
     if len(tracks) >= MAX_TRACKS_PER_MIX:
         raise HTTPException(400, "this mix is full")
-    key = body.artist.split(";")[0].strip().lower() + "|" + _norm_title(body.track)
-    i = _row_by_title.get(key)
+    i = _find_song(body.artist, body.track)
     if i is None:
         raise HTTPException(404, "couldn't find that song in the catalog")
     t = _track_dict(int(i), "found drifting on the orbit map")

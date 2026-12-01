@@ -77,18 +77,17 @@ Expo (every device on the same Wi-Fi; open the printed address on a phone):
 Demo accounts: `.venv\Scripts\python src\seed_demo.py` (passwords go to
 `expo/demo_accounts.local.txt`).
 
-## Deploy to Render
-The repo includes a Render blueprint ([render.yaml](render.yaml)).
+## Deploy to Render (free)
+The repo includes a Render blueprint ([render.yaml](render.yaml)) for the **free plan**.
 1. On [render.com](https://render.com): **New → Blueprint**, connect GitHub and pick this repo.
-2. Render reads `render.yaml`: a Python web service on the **Standard** plan (2 GB RAM;
-   the app needs ~1.3 GB, so the 512 MB free/starter plans won't run it) with a 1 GB
-   persistent disk at `/var/data` for the accounts database.
-3. Click **Apply**. The first build takes a few minutes; the app is live at
+2. Click **Apply**. The first build takes a few minutes; the app is live at
    `https://melo-xxxx.onrender.com` once the health check (`/api/artists`) passes.
 
-Settings it uses: `MELO_DB=/var/data/melo.db` (accounts survive restarts),
-`MELO_SECURE_COOKIES=1` (HTTPS-only login cookie), `HF_HUB_OFFLINE=1` (vibe model
-ships in the repo). Demo accounts are local-only; on Render people sign up themselves.
+Free-plan facts:
+- **Memory:** 512 MB. Melo was slimmed to fit (~360 MB steady, ~410 MB peak): it loads
+  only the columns it needs, uses compact lookups, and doesn't import scikit-learn at runtime.
+- **Sleeps** after 15 minutes without visitors; the next visit takes about a minute to wake.
+- **No persistent disk:** accounts and saved mixes reset whenever it restarts or redeploys.
 
 Accounts live in `%LOCALAPPDATA%\melo\melo.db`, outside OneDrive on purpose (cloud
 sync can corrupt a live SQLite file). Override with the `MELO_DB` environment variable.

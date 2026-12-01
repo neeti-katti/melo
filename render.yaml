@@ -1,11 +1,13 @@
 # Render blueprint for melo: New > Blueprint > pick this repo.
-# Needs a paid plan: the app holds ~1.3 GB in memory (458k songs + the vibe model),
-# more than the 512 MB of Render's free/starter instances.
+# Runs on Render's FREE plan (512 MB RAM): the app was slimmed to ~360-410 MB.
+# Free-plan facts: it sleeps after 15 min without visitors (the next visit takes
+# about a minute to wake), and it has no persistent disk, so accounts and saved
+# mixes are reset whenever it restarts or redeploys.
 services:
   - type: web
     name: melo
     runtime: python
-    plan: standard            # 2 GB RAM
+    plan: free
     buildCommand: pip install -r requirements.txt
     # --proxy-headers: see each visitor's real IP behind Render's proxy (rate limits)
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips '*'
@@ -13,13 +15,16 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.1
-      - key: MELO_DB                # accounts live on the persistent disk below
-        value: /var/data/melo.db
       - key: MELO_SECURE_COOKIES    # HTTPS-only session cookie
         value: "1"
       - key: HF_HUB_OFFLINE         # the vibe model ships in data/models/
         value: "1"
-    disk:
-      name: melo-data
-      mountPath: /var/data
-      sizeGB: 1
+      # keep memory low: one math thread, fewer malloc arenas
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"

@@ -1,0 +1,752 @@
+[
+ {
+  "name": "Bad Bunny",
+  "genre": "latino",
+  "popularity": 85.4
+ },
+ {
+  "name": "Harry Styles",
+  "genre": "pop",
+  "popularity": 76.3
+ },
+ {
+  "name": "Billie Eilish",
+  "genre": "electro",
+  "popularity": 73.8
+ },
+ {
+  "name": "SZA",
+  "genre": "pop",
+  "popularity": 70.3
+ },
+ {
+  "name": "Frank Ocean",
+  "genre": "soul",
+  "popularity": 70.4
+ },
+ {
+  "name": "Morgan Wallen",
+  "genre": "country",
+  "popularity": 68.1
+ },
+ {
+  "name": "BLACKPINK",
+  "genre": "k-pop",
+  "popularity": 67.0
+ },
+ {
+  "name": "Taylor Swift",
+  "genre": "pop",
+  "popularity": 67.0
+ },
+ {
+  "name": "Måneskin",
+  "genre": "indie-pop",
+  "popularity": 67.0
+ },
+ {
+  "name": "Joji",
+  "genre": "pop",
+  "popularity": 66.9
+ },
+ {
+  "name": "Cigarettes After Sex",
+  "genre": "ambient",
+  "popularity": 66.0
+ },
+ {
+  "name": "AP Dhillon",
+  "genre": "hip-hop",
+  "popularity": 68.8
+ },
+ {
+  "name": "Adele",
+  "genre": "british",
+  "popularity": 65.2
+ },
+ {
+  "name": "Bruno Mars",
+  "genre": "dance",
+  "popularity": 65.0
+ },
+ {
+  "name": "Playboi Carti",
+  "genre": "hip-hop",
+  "popularity": 64.3
+ },
+ {
+  "name": "The Kid LAROI",
+  "genre": "hip-hop",
+  "popularity": 63.5
+ },
+ {
+  "name": "Alan Walker",
+  "genre": "electro",
+  "popularity": 63.5
+ },
+ {
+  "name": "Dua Lipa",
+  "genre": "dance",
+  "popularity": 63.2
+ },
+ {
+  "name": "ENHYPEN",
+  "genre": "anime",
+  "popularity": 63.2
+ },
+ {
+  "name": "Sidhu Moose Wala",
+  "genre": "hip-hop",
+  "popularity": 63.1
+ },
+ {
+  "name": "BTS",
+  "genre": "k-pop",
+  "popularity": 63.0
+ },
+ {
+  "name": "Luke Combs",
+  "genre": "country",
+  "popularity": 62.8
+ },
+ {
+  "name": "Doja Cat",
+  "genre": "dance",
+  "popularity": 62.8
+ },
+ {
+  "name": "Zach Bryan",
+  "genre": "country",
+  "popularity": 62.5
+ },
+ {
+  "name": "A.R. Rahman",
+  "genre": "pop-film",
+  "popularity": 62.4
+ },
+ {
+  "name": "Melanie Martinez",
+  "genre": "electro",
+  "popularity": 62.2
+ },
+ {
+  "name": "Shawn Mendes",
+  "genre": "dance",
+  "popularity": 62.2
+ },
+ {
+  "name": "keshi",
+  "genre": "chill",
+  "popularity": 62.1
+ },
+ {
+  "name": "XXXTENTACION",
+  "genre": "emo",
+  "popularity": 62.1
+ },
+ {
+  "name": "Travis Scott",
+  "genre": "house",
+  "popularity": 61.4
+ },
+ {
+  "name": "MELON",
+  "genre": "house",
+  "popularity": 61.2
+ },
+ {
+  "name": "BoyWithUke",
+  "genre": "sad",
+  "popularity": 61.1
+ },
+ {
+  "name": "TOMORROW X TOGETHER",
+  "genre": "k-pop",
+  "popularity": 60.9
+ },
+ {
+  "name": "Nirvana",
+  "genre": "grunge",
+  "popularity": 60.7
+ },
+ {
+  "name": "Maes",
+  "genre": "french",
+  "popularity": 60.5
+ },
+ {
+  "name": "Twenty One Pilots",
+  "genre": "rock",
+  "popularity": 60.5
+ },
+ {
+  "name": "MC Cabelinho",
+  "genre": "funk",
+  "popularity": 60.2
+ },
+ {
+  "name": "Lil Peep",
+  "genre": "emo",
+  "popularity": 59.7
+ },
+ {
+  "name": "Mitski",
+  "genre": "indie-pop",
+  "popularity": 59.7
+ },
+ {
+  "name": "Alok",
+  "genre": "electro",
+  "popularity": 59.3
+ },
+ {
+  "name": "The Rolling Stones",
+  "genre": "british",
+  "popularity": 59.0
+ },
+ {
+  "name": "System Of A Down",
+  "genre": "metal",
+  "popularity": 59.0
+ },
+ {
+  "name": "girl in red",
+  "genre": "indie-pop",
+  "popularity": 61.7
+ },
+ {
+  "name": "Werenoi",
+  "genre": "french",
+  "popularity": 61.6
+ },
+ {
+  "name": "Peso Pluma",
+  "genre": "sad",
+  "popularity": 58.7
+ },
+ {
+  "name": "The Neighbourhood",
+  "genre": "alt-rock",
+  "popularity": 58.6
+ },
+ {
+  "name": "Imagine Dragons",
+  "genre": "rock",
+  "popularity": 58.4
+ },
+ {
+  "name": "Tulus",
+  "genre": "jazz",
+  "popularity": 58.4
+ },
+ {
+  "name": "Junior H",
+  "genre": "sad",
+  "popularity": 58.1
+ },
+ {
+  "name": "Hamza",
+  "genre": "french",
+  "popularity": 60.6
+ },
+ {
+  "name": "Paramore",
+  "genre": "emo",
+  "popularity": 57.7
+ },
+ {
+  "name": "TV Girl",
+  "genre": "indie-pop",
+  "popularity": 57.5
+ },
+ {
+  "name": "Djadja",
+  "genre": "french",
+  "popularity": 57.3
+ },
+ {
+  "name": "Greta Van Fleet",
+  "genre": "blues",
+  "popularity": 57.2
+ },
+ {
+  "name": "The Chainsmokers",
+  "genre": "edm",
+  "popularity": 57.1
+ },
+ {
+  "name": "Chris Stapleton",
+  "genre": "country",
+  "popularity": 57.0
+ },
+ {
+  "name": "Fred again..",
+  "genre": "edm",
+  "popularity": 57.0
+ },
+ {
+  "name": "Lizzy McAlpine",
+  "genre": "folk",
+  "popularity": 56.9
+ },
+ {
+  "name": "NCT DREAM",
+  "genre": "k-pop",
+  "popularity": 56.5
+ },
+ {
+  "name": "Arctic Monkeys",
+  "genre": "garage",
+  "popularity": 56.4
+ },
+ {
+  "name": "Natanael Cano",
+  "genre": "sad",
+  "popularity": 56.1
+ },
+ {
+  "name": "Lil Tjay",
+  "genre": "r-n-b",
+  "popularity": 70.2
+ },
+ {
+  "name": "I Prevail",
+  "genre": "metalcore",
+  "popularity": 55.8
+ },
+ {
+  "name": "Skrillex",
+  "genre": "edm",
+  "popularity": 55.3
+ },
+ {
+  "name": "Rels B",
+  "genre": "spanish",
+  "popularity": 55.2
+ },
+ {
+  "name": "Super Simple Songs",
+  "genre": "children",
+  "popularity": 55.2
+ },
+ {
+  "name": "Linkin Park",
+  "genre": "grunge",
+  "popularity": 55.1
+ },
+ {
+  "name": "Marília Mendonça",
+  "genre": "sertanejo",
+  "popularity": 54.9
+ },
+ {
+  "name": "YUNGBLUD",
+  "genre": "british",
+  "popularity": 54.9
+ },
+ {
+  "name": "Bad Omens",
+  "genre": "metal",
+  "popularity": 54.9
+ },
+ {
+  "name": "J Balvin",
+  "genre": "latino",
+  "popularity": 70.5
+ },
+ {
+  "name": "The Strokes",
+  "genre": "alt-rock",
+  "popularity": 54.8
+ },
+ {
+  "name": "Rammstein",
+  "genre": "industrial",
+  "popularity": 54.7
+ },
+ {
+  "name": "Jesús Adrián Romero",
+  "genre": "rock",
+  "popularity": 54.7
+ },
+ {
+  "name": "Dermot Kennedy",
+  "genre": "folk",
+  "popularity": 54.6
+ },
+ {
+  "name": "Rainbow Kitten Surprise",
+  "genre": "rock",
+  "popularity": 54.3
+ },
+ {
+  "name": "Martin Garrix",
+  "genre": "progressive-house",
+  "popularity": 54.2
+ },
+ {
+  "name": "Dread Mar I",
+  "genre": "alt-rock",
+  "popularity": 54.1
+ },
+ {
+  "name": "Slipknot",
+  "genre": "metal",
+  "popularity": 53.8
+ },
+ {
+  "name": "The 1975",
+  "genre": "alt-rock",
+  "popularity": 53.6
+ },
+ {
+  "name": "DJ Snake",
+  "genre": "electronic",
+  "popularity": 53.5
+ },
+ {
+  "name": "George Ezra",
+  "genre": "folk",
+  "popularity": 53.2
+ },
+ {
+  "name": "Sleep Token",
+  "genre": "metal",
+  "popularity": 53.1
+ },
+ {
+  "name": "Beret",
+  "genre": "spanish",
+  "popularity": 53.0
+ },
+ {
+  "name": "6ix9ine",
+  "genre": "emo",
+  "popularity": 52.9
+ },
+ {
+  "name": "Ghost",
+  "genre": "hard-rock",
+  "popularity": 52.4
+ },
+ {
+  "name": "LUDMILLA",
+  "genre": "funk",
+  "popularity": 52.3
+ },
+ {
+  "name": "Marshmello",
+  "genre": "progressive-house",
+  "popularity": 52.3
+ },
+ {
+  "name": "Murilo Huff",
+  "genre": "sertanejo",
+  "popularity": 52.3
+ },
+ {
+  "name": "Mc Kevin",
+  "genre": "funk",
+  "popularity": 52.0
+ },
+ {
+  "name": "Zack Tabudlo",
+  "genre": "acoustic",
+  "popularity": 51.9
+ },
+ {
+  "name": "Bon Iver",
+  "genre": "folk",
+  "popularity": 51.7
+ },
+ {
+  "name": "Omar Apollo",
+  "genre": "soul",
+  "popularity": 51.6
+ },
+ {
+  "name": "Orochi",
+  "genre": "funk",
+  "popularity": 60.0
+ },
+ {
+  "name": "Mike Perry",
+  "genre": "swedish",
+  "popularity": 51.4
+ },
+ {
+  "name": "CoComelon",
+  "genre": "children",
+  "popularity": 51.3
+ },
+ {
+  "name": "Ufo361",
+  "genre": "german",
+  "popularity": 51.1
+ },
+ {
+  "name": "Novo Amor",
+  "genre": "ambient",
+  "popularity": 51.0
+ },
+ {
+  "name": "The Notorious B.I.G.",
+  "genre": "hardcore",
+  "popularity": 50.9
+ },
+ {
+  "name": "Tom Odell",
+  "genre": "chill",
+  "popularity": 50.7
+ },
+ {
+  "name": "John Mayer",
+  "genre": "singer-songwriter",
+  "popularity": 50.6
+ },
+ {
+  "name": "Hiroyuki Sawano",
+  "genre": "anime",
+  "popularity": 50.2
+ },
+ {
+  "name": "Aitana",
+  "genre": "spanish",
+  "popularity": 50.1
+ },
+ {
+  "name": "ODESZA",
+  "genre": "chill",
+  "popularity": 50.1
+ },
+ {
+  "name": "RÜFÜS DU SOL",
+  "genre": "edm",
+  "popularity": 50.1
+ },
+ {
+  "name": "OneRepublic",
+  "genre": "piano",
+  "popularity": 50.0
+ },
+ {
+  "name": "Thirty Seconds To Mars",
+  "genre": "grunge",
+  "popularity": 49.9
+ },
+ {
+  "name": "NATTAN",
+  "genre": "forro",
+  "popularity": 49.9
+ },
+ {
+  "name": "Bring Me The Horizon",
+  "genre": "metalcore",
+  "popularity": 49.9
+ },
+ {
+  "name": "AnnenMayKantereit",
+  "genre": "german",
+  "popularity": 49.7
+ },
+ {
+  "name": "Anson Seabra",
+  "genre": "singer-songwriter",
+  "popularity": 49.7
+ },
+ {
+  "name": "SAINt JHN",
+  "genre": "house",
+  "popularity": 49.4
+ },
+ {
+  "name": "Zara Larsson",
+  "genre": "swedish",
+  "popularity": 49.4
+ },
+ {
+  "name": "Zé Vaqueiro",
+  "genre": "forro",
+  "popularity": 49.1
+ },
+ {
+  "name": "Eve",
+  "genre": "anime",
+  "popularity": 49.1
+ },
+ {
+  "name": "Led Zeppelin",
+  "genre": "hard-rock",
+  "popularity": 49.1
+ },
+ {
+  "name": "Inhaler",
+  "genre": "dub",
+  "popularity": 49.0
+ },
+ {
+  "name": "The Beatles",
+  "genre": "british",
+  "popularity": 48.9
+ },
+ {
+  "name": "Jorge",
+  "genre": "sertanejo",
+  "popularity": 48.9
+ },
+ {
+  "name": "Raimu",
+  "genre": "chill",
+  "popularity": 48.8
+ },
+ {
+  "name": "Vishal-Shekhar",
+  "genre": "pop-film",
+  "popularity": 48.7
+ },
+ {
+  "name": "sleepy planet",
+  "genre": "sleep",
+  "popularity": 48.6
+ },
+ {
+  "name": "Sade",
+  "genre": "soul",
+  "popularity": 48.5
+ },
+ {
+  "name": "Iguinho e Lulinha",
+  "genre": "forro",
+  "popularity": 48.5
+ },
+ {
+  "name": "Gabriela Rocha",
+  "genre": "gospel",
+  "popularity": 48.5
+ },
+ {
+  "name": "Tove Lo",
+  "genre": "synth-pop",
+  "popularity": 48.4
+ },
+ {
+  "name": "Mimi Webb",
+  "genre": "singer-songwriter",
+  "popularity": 59.8
+ },
+ {
+  "name": "Yasin",
+  "genre": "swedish",
+  "popularity": 56.6
+ },
+ {
+  "name": "Leon Bridges",
+  "genre": "blues",
+  "popularity": 48.0
+ },
+ {
+  "name": "Laufey",
+  "genre": "singer-songwriter",
+  "popularity": 53.7
+ },
+ {
+  "name": "Cage The Elephant",
+  "genre": "blues",
+  "popularity": 48.0
+ },
+ {
+  "name": "Mithoon",
+  "genre": "pop-film",
+  "popularity": 48.0
+ },
+ {
+  "name": "Beast In Black",
+  "genre": "heavy-metal",
+  "popularity": 47.9
+ },
+ {
+  "name": "ILLENIUM",
+  "genre": "dub",
+  "popularity": 47.9
+ },
+ {
+  "name": "CRO",
+  "genre": "german",
+  "popularity": 47.8
+ },
+ {
+  "name": "Natural White Noise Relaxation",
+  "genre": "sleep",
+  "popularity": 47.8
+ },
+ {
+  "name": "Amy Winehouse",
+  "genre": "soul",
+  "popularity": 47.7
+ },
+ {
+  "name": "Natos y Waor",
+  "genre": "spanish",
+  "popularity": 47.5
+ },
+ {
+  "name": "Tarcísio do Acordeon",
+  "genre": "forro",
+  "popularity": 47.4
+ },
+ {
+  "name": "Pink Floyd",
+  "genre": "psych-rock",
+  "popularity": 47.3
+ },
+ {
+  "name": "Léo",
+  "genre": "sertanejo",
+  "popularity": 47.3
+ },
+ {
+  "name": "Sido",
+  "genre": "german",
+  "popularity": 47.1
+ },
+ {
+  "name": "Fireboy DML",
+  "genre": "dancehall",
+  "popularity": 46.9
+ },
+ {
+  "name": "Robin Schulz",
+  "genre": "deep-house",
+  "popularity": 46.8
+ },
+ {
+  "name": "Five Finger Death Punch",
+  "genre": "groove",
+  "popularity": 46.7
+ },
+ {
+  "name": "FKJ",
+  "genre": "house",
+  "popularity": 46.6
+ },
+ {
+  "name": "Guns N' Roses",
+  "genre": "hard-rock",
+  "popularity": 46.6
+ },
+ {
+  "name": "W",
+  "genre": "trance",
+  "popularity": 46.6
+ },
+ {
+  "name": "Pritam",
+  "genre": "indian",
+  "popularity": 46.4
+ },
+ {
+  "name": "Jatin-Lalit",
+  "genre": "pop-film",
+  "popularity": 46.4
+ }
+]

@@ -135,6 +135,12 @@ def main() -> None:
         "genre_weight": GENRE_WEIGHT, "cluster_names": cluster_names,
     }, PROC / "models.joblib")
     joblib.dump({"reducer": reducer}, PROC / "models_umap.joblib")
+    # the app itself only needs these small settings (no scikit-learn at runtime)
+    import json
+    (PROC / "meta.json").write_text(json.dumps({
+        "AUDIO": AUDIO, "genre_cols": list(genre_cols), "genre_weight": GENRE_WEIGHT,
+        "cluster_names": {str(k): v for k, v in cluster_names.items()}}, indent=1), encoding="utf-8")
+    (PROC / "grid.json").unlink(missing_ok=True)   # artist grid is rebuilt on next app start
 
     print(f"X_audio {X_audio.shape} | genres {G} | tfidf {X_tfidf.shape}")
     print("cluster names:")

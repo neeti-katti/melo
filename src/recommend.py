@@ -36,17 +36,21 @@ The change in target is reported back in plain words ("more acoustic, slower").
 The legacy hybrid (build_taste + _scores) is kept for the offline evaluation.
 """
 from __future__ import annotations
+from collections import defaultdict
 from pathlib import Path
+import json
 import math
 import re
-import joblib
 import numpy as np
 import pandas as pd
 from scipy import sparse
-from sklearn.metrics.pairwise import cosine_similarity
-from sklearn.preprocessing import normalize
+# note: scikit-learn / joblib are NOT needed to run the app (keeps memory small
+# enough for a 512 MB server); only the offline build + evaluation scripts use them
 
 PROC = Path("data/processed")
+# the only song-table columns the app reads (the parquet has 26)
+RUNTIME_COLS = ["track_id", "artists", "track_name", "popularity", "year",
+                "track_genre", "cluster", "x", "y"]
 TOP_TRACKS_PER_ARTIST = 20  # seed tracks sampled per picked artist
 VIBE_PULL = 0.6             # how hard the vibe pulls the "sound" target
 
@@ -102,6 +106,52 @@ def _norm_title(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", t)
 
 
+def _row_normalize(M: sparse.csr_matrix, norm: str) -> sparse.csr_matrix:
+    """Scale each row of a sparse matrix to unit l1 / l2 norm (sklearn-free)."""
+    M = sparse.csr_matrix(M, dtype=np.float32, copy=True)
+    vals = np.abs(M.data) if norm == "l1" else M.data * M.data
+    n = np.add.reduceat(vals, M.indptr[:-1]) if M.nnz else np.zeros(M.shape[0], np.float32)
+    n[np.diff(M.indptr) == 0] = 0
+    n = np.sqrt(n) if norm == "l2" else n
+    n[n == 0] = 1
+    M.data /= np.repeat(n, np.diff(M.indptr)).astype(np.float32)
+    return M
+
+
+class RowLookup:
+    """track_id -> row number. A sorted fixed-width byte array searched with binary
+    search: same answers as a dict, a fraction of the memory for 458k ids."""
+
+    def __init__(self, ids):
+        a = np.asarray(ids, dtype=object).astype("S")
+        self.order = np.argsort(a, kind="stable").astype(np.int32)
+        self.keys = a[self.order]
+        self._w = self.keys.dtype.itemsize
+
+    def get(self, tid, default=None):
+        if not isinstance(tid, str):
+            return default
+        try:
+            k = tid.encode("ascii")
+        except UnicodeEncodeError:
+            return default
+        if not k or len(k) > self._w:
+            return default
+        i = int(np.searchsorted(self.keys, k))
+        if i < len(self.keys) and self.keys[i] == k:
+            return int(self.order[i])
+        return default
+
+    def __contains__(self, tid) -> bool:
+        return self.get(tid) is not None
+
+    def __getitem__(self, tid) -> int:
+        r = self.get(tid)
+        if r is None:
+            raise KeyError(tid)
+        return r
+
+
 def _z(x: np.ndarray) -> np.ndarray:
     s = x.std()
     return (x - x.mean()) / s if s > 1e-9 else np.zeros_like(x)
@@ -109,34 +159,61 @@ def _z(x: np.ndarray) -> np.ndarray:
 
 class RecSys:
     def __init__(self, proc: Path = PROC):
-        self.df = pd.read_parquet(proc / "tracks_final.parquet")
+        self.df = pd.read_parquet(proc / "tracks_final.parquet", columns=RUNTIME_COLS)
+        self.df["cluster"] = self.df["cluster"].astype(np.int16)
+        self.df["x"] = self.df["x"].astype(np.float32)
+        self.df["y"] = self.df["y"].astype(np.float32)
         self.X_audio = np.load(proc / "X_audio.npy")
         self.genre_idx = np.load(proc / "genre_idx.npy")
         self.tfidf = sparse.load_npz(proc / "tfidf.npz")
-        m = joblib.load(proc / "models.joblib")
-        self.scaler = m["scaler"]
-        self.kmeans = m["kmeans"]
-        self.AUDIO = m["AUDIO"]
-        self.genre_cols = m["genre_cols"]
-        self.genre_weight = m["genre_weight"]
-        self.cluster_names = m["cluster_names"]
+        meta = self._load_meta(proc)
+        self.AUDIO = meta["AUDIO"]
+        self.genre_cols = meta["genre_cols"]
+        self.genre_weight = meta["genre_weight"]
+        self.cluster_names = meta["cluster_names"]
         self.feat_idx = {f: i for i, f in enumerate(self.AUDIO)}
         self._G = len(self.genre_cols)
         self.df["_primary"] = self.df["artists"].map(_primary_artist)
         self.df["_norm_title"] = self.df["track_name"].map(_norm_title)
         self.pop = self.df["popularity"].to_numpy(np.float32)
-        self._row_of = dict(zip(self.df["track_id"].values, range(len(self.df))))
+        self.rows = RowLookup(self.df["track_id"].to_numpy())   # track_id -> row
 
         # artist -> row indices, for fast seed lookup
         self._by_artist: dict[str, np.ndarray] = self.df.groupby("_primary").indices
         self._by_artist_lc = {a.lower(): a for a in self._by_artist}
-        # lower-case credited artist (incl. features) -> rows, for exclusion
-        credits = (self.df["artists"].str.lower().str.split(r"\s*[;,/&]\s*")
-                   .explode().str.strip())
-        cr = credits.groupby(credits.values).indices        # positions in `credits`
-        pos = credits.index.values                          # -> original row ids
-        self._credit_rows: dict[str, np.ndarray] = {a: np.unique(pos[v]) for a, v in cr.items()}
+        # lower-case credited artist (incl. features) -> rows, for exclusion.
+        # Most songs have one artist (= the primary); only split the multi-artist ones.
+        credit: dict[str, list] = defaultdict(list)
+        for name, rows in self._by_artist.items():
+            credit[name.strip().lower()].append(rows)
+        artists = self.df["artists"].to_numpy(dtype=object)
+        multi = np.flatnonzero(self.df["artists"].str.contains(r"[;,/&]", regex=True).to_numpy())
+        for i in multi:
+            for part in re.split(r"\s*[;,/&]\s*", str(artists[i]).lower())[1:]:
+                part = part.strip()
+                if part:
+                    credit[part].append(np.array([i]))
+        self._credit_rows: dict[str, np.ndarray] = {
+            a: np.unique(np.concatenate(v)) for a, v in credit.items()}
+        del credit, artists
         self._build_scene()
+
+    @staticmethod
+    def _load_meta(proc: Path) -> dict:
+        """Small settings (feature order, genre list, cluster names). Uses meta.json;
+        falls back to (and writes) it from models.joblib, which needs scikit-learn."""
+        f = proc / "meta.json"
+        if not f.exists():
+            import joblib
+            m = joblib.load(proc / "models.joblib")
+            f.write_text(json.dumps({
+                "AUDIO": m["AUDIO"], "genre_cols": list(m["genre_cols"]),
+                "genre_weight": float(m["genre_weight"]),
+                "cluster_names": {str(k): v for k, v in m["cluster_names"].items()},
+            }, indent=1), encoding="utf-8")
+        meta = json.loads(f.read_text(encoding="utf-8"))
+        meta["cluster_names"] = {int(k): v for k, v in meta["cluster_names"].items()}
+        return meta
 
     # ---- scene: artist genre profiles ---------------------------------------
     def _build_scene(self) -> None:
@@ -147,9 +224,9 @@ class RecSys:
         counts = sparse.csr_matrix(
             (np.ones(len(self.df), dtype=np.float32), (self.track_artist, self.genre_idx)),
             shape=(len(names), self._G))
-        self.P = normalize(counts, norm="l2")                # artist x genre, cosine-ready
+        self.P = _row_normalize(counts, "l2")                # artist x genre, cosine-ready
         # genre neighbours = 50% "artists who play both" + 50% "sounds alike"
-        share = normalize(counts, norm="l1")
+        share = _row_normalize(counts, "l1")
         S = (share.T @ share).toarray()                      # genre co-occurrence
         np.fill_diagonal(S, 0.0)
         S /= np.maximum(S.sum(axis=1, keepdims=True), 1e-9)
@@ -239,6 +316,7 @@ class RecSys:
         return taste_audio, taste_tfidf, taste_X, seeds
 
     def _scores(self, taste_audio, taste_tfidf, alpha: float) -> np.ndarray:
+        from sklearn.metrics.pairwise import cosine_similarity   # evaluation only
         audio_sim = cosine_similarity(taste_audio.reshape(1, -1), self.X_audio).ravel()
         text_sim = cosine_similarity(taste_tfidf.reshape(1, -1), self.tfidf).ravel()
         return alpha * audio_sim + (1 - alpha) * text_sim
@@ -301,7 +379,8 @@ class RecSys:
     def _feedback_rows(self, feedback: dict | None) -> tuple[np.ndarray, np.ndarray]:
         if not feedback:
             return np.array([], dtype=int), np.array([], dtype=int)
-        conv = lambda ids: np.array(sorted({self._row_of[t] for t in ids or [] if t in self._row_of}), dtype=int)
+        conv = lambda ids: np.array(sorted({r for r in (self.rows.get(t) for t in ids or []) if r is not None}),
+                                    dtype=int)
         return conv(feedback.get("liked")), conv(feedback.get("disliked"))
 
     def _rocchio(self, target: np.ndarray, liked: np.ndarray, skipped: np.ndarray) -> np.ndarray:
